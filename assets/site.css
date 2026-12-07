@@ -55,14 +55,17 @@ html[lang^="en"] h2{font-size:clamp(38px,5.4vw,68px)}
 .btn-ink{background:var(--ink);color:#fff}
 .btn-ink:hover{background:#000}
 
-/* ---------- concept bar ---------- */
-.concept{background:#000;color:#d9d9d9;font-size:13px;line-height:1.5}
-.concept .wrap{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.concept p{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
-.concept b{background:var(--blush);color:#000;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
-.concept a{color:#fff;text-underline-offset:3px}
-.concept .by{text-decoration:none;font-weight:600;white-space:nowrap}
-@media (max-width:560px){.concept{font-size:12px}.concept .wrap{padding-top:7px;padding-bottom:7px;gap:4px 10px}}
+/* ---------- concept bar (standard UX CIRCLES pattern) ---------- */
+.concept-bar{background:#000;color:#cfcfcf;font-size:13px;line-height:1.4}
+.concept-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding-top:7px;padding-bottom:7px}
+.concept-bar p{margin:0;display:flex;align-items:center;gap:10px;min-width:0}
+.concept-bar a{color:#fff;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.concept-bar p a{text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.concept-bar svg{width:13px;height:13px}
+.concept-tag{background:var(--blush);color:#000;font-weight:700;padding:2px 8px;border-radius:99px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans)}
+.concept-by{color:#cfcfcf}
+@media (max-width:640px){.concept-long,.concept-by{display:none}}
+@media print{.concept-bar{display:none}}
 
 /* ---------- header ---------- */
 .hdr{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -332,7 +335,7 @@ html[lang^="zh"] .jobsheet h3{font-family:var(--mono);font-weight:500}
   .mbar a.go{background:var(--rec);border-color:var(--rec)}
   .menu-open .mbar{display:none}
   .hero{padding:8px 8px 0}
-  .hero .frame{height:calc(100svh - var(--hdr) - 76px - 130px);min-height:500px;max-height:640px}
+  .hero .frame{height:calc(100svh - var(--hdr) - 76px - 56px);min-height:500px;max-height:640px}
   .hud-c{display:none}
   .hero .ctas .btn-rec{display:none}
   .hero .ctas .btn-line{flex:1 1 auto}

@@ -150,10 +150,14 @@ def head(title, desc, path, root):
 
 
 def concept_bar():
-    return f'''<div class="concept" role="note"><div class="wrap">
-<p><b>{L("Concept", "概念")}</b><span>{L(f'Redesign concept. Not the official <a href="{OFFICIAL}">HK2UK Property</a> website.', f'重新設計概念，並非<a href="{OFFICIAL}">「遷居」HK2UK Property</a> 官方網站。')}</span></p>
-<a class="by" href="{UXC}" target="_blank" rel="noopener">Designed by UX CIRCLES ↗</a>
-</div></div>
+    """Standard UX CIRCLES concept bar (same markup and behaviour as the other concept sites)."""
+    ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+    return f'''<div class="concept-bar" role="note">
+  <div class="wrap concept-inner">
+    <p><span class="concept-tag">Concept</span><span class="concept-long">{L(f'Redesign concept. Not the <a href="{OFFICIAL}" target="_blank" rel="noopener">official HK2UK Property website</a>.', f'網站改版概念設計，並非 <a href="{OFFICIAL}" target="_blank" rel="noopener">遷居 HK2UK Property 官方網站</a>。')}</span></p>
+    <a href="{UXC}" target="_blank" rel="noopener"><span class="concept-by">Designed by </span><strong>UX CIRCLES</strong> {ext}</a>
+  </div>
+</div>
 '''
 
 
@@ -211,7 +215,7 @@ def footer(root, other_href, privacy_href):
 <li><a href="{other_href}" {L('lang="zh-Hant-HK"', 'lang="en"')}>{L("中文版", "English version")}</a></li>
 </ul></div>
 </div>
-<div class="base"><span>{L("Unofficial redesign concept by", "非官方重新設計概念，由")} <a href="{UXC}" target="_blank" rel="noopener">UX CIRCLES</a>{L("", " 製作")}</span><span>{L("Photos and videos: HK2UK Property", "相片及影片：遷居 HK2UK Property")}</span></div>
+<div class="base"><span class="concept-note">{L("Unofficial redesign concept by", "非官方改版概念，設計：")} <a href="{UXC}" target="_blank" rel="noopener">UX CIRCLES</a></span><span>{L("Photos and videos: HK2UK Property", "相片及影片：遷居 HK2UK Property")}</span></div>
 </div></footer>
 '''
 
